@@ -3,6 +3,7 @@ package ru.urfu.android.practice_semester_end.di
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
+import ru.urfu.android.practice_semester_end.settings.impl.presentation.SettingsViewModel
 import ru.urfu.android.practice_semester_end.events.impl.domain.usecase.CancelEventReminderUseCase
 import ru.urfu.android.practice_semester_end.events.impl.domain.usecase.GetEventsUseCase
 import ru.urfu.android.practice_semester_end.events.impl.domain.usecase.ObserveScheduledEventIdsUseCase
@@ -15,6 +16,7 @@ import ru.urfu.android.practice_semester_end.notes.impl.presentation.AddNoteView
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.NotesViewModel
 
 val viewModelModule = module {
+    viewModelOf(::SettingsViewModel)
     single { GetEventsUseCase(get()) }
     single { ScheduleEventReminderUseCase(get()) }
     single { CancelEventReminderUseCase(get()) }

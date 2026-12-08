@@ -14,38 +14,38 @@ import kotlinx.coroutines.launch
 import ru.urfu.android.practice_semester_end.core.navigation.Navigator
 import ru.urfu.android.practice_semester_end.events.impl.domain.model.Event
 import ru.urfu.android.practice_semester_end.events.impl.domain.model.ReminderScheduleResult
-import ru.urfu.android.practice_semester_end.events.impl.domain.usecase.CancelReminderUseCase
+import ru.urfu.android.practice_semester_end.events.impl.domain.usecase.CancelEventReminderUseCase
 import ru.urfu.android.practice_semester_end.events.impl.domain.usecase.GetEventsUseCase
 import ru.urfu.android.practice_semester_end.events.impl.domain.usecase.ObserveScheduledEventIdsUseCase
 import ru.urfu.android.practice_semester_end.events.impl.domain.usecase.ScheduleEventReminderUseCase
-import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventListItemModel
-import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventMessageAction
-import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventUiEffect
-import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventViewState
+import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventItemUiModel
+import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventsMessageAction
+import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventsUiEffect
+import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventsViewState
 import ru.urfu.android.practice_semester_end.events.impl.presentation.model.formatEventTime
 import ru.urfu.android.practice_semester_end.events.impl.presentation.model.formatReminderTime
 import ru.urfu.android.practice_semester_end.notes.api.navigation.AddNoteRoute
-import java.time.LocalTime
+import java.time.LocalDateTime
 
 class EventsViewModel(
     private val getEvents: GetEventsUseCase,
     private val scheduleEventReminder: ScheduleEventReminderUseCase,
-    private val cancelEventReminder: CancelReminderUseCase,
+    private val cancelEventReminder: CancelEventReminderUseCase,
     private val observeScheduledEventIds: ObserveScheduledEventIdsUseCase,
     private val navigator: Navigator,
 ) : ViewModel() {
 
     private val rawEvents = MutableStateFlow<List<Event>>(emptyList())
-    private val effectsChannel = Channel<EventUiEffect>(Channel.BUFFERED)
+    private val effectsChannel = Channel<EventsUiEffect>(Channel.BUFFERED)
 
-    val viewState: StateFlow<EventViewState> = combine(
+    val viewState: StateFlow<EventsViewState> = combine(
         rawEvents,
         observeScheduledEventIds(),
     ) { events, scheduledIds ->
-        val now = LocalTime.now()
-        EventViewState(
+        val now = LocalDateTime.now()
+        EventsViewState(
             events = events.map { event ->
-                EventListItemModel(
+                EventItemUiModel(
                     event = event,
                     formattedTime = event.time?.let { formatEventTime(it) },
                     isReminderScheduled = event.id in scheduledIds,
@@ -56,10 +56,10 @@ class EventsViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = EventViewState(),
+        initialValue = EventsViewState(),
     )
 
-    val effects: Flow<EventUiEffect> = effectsChannel.receiveAsFlow()
+    val effects: Flow<EventsUiEffect> = effectsChannel.receiveAsFlow()
 
     init {
         refresh()
@@ -81,7 +81,7 @@ class EventsViewModel(
                 } else {
                     sendMessage(
                         message = "Напоминание установлено на $formatted (возможна задержка)",
-                        action = EventMessageAction.OPEN_EXACT_ALARM_SETTINGS,
+                        action = EventsMessageAction.OPEN_EXACT_ALARM_SETTINGS,
                     )
                 }
             }
@@ -104,14 +104,14 @@ class EventsViewModel(
     fun onPermissionDenied() {
         sendMessage(
             message = "Разрешение на уведомления не выдано",
-            action = EventMessageAction.OPEN_APP_NOTIFICATION_SETTINGS,
+            action = EventsMessageAction.OPEN_APP_NOTIFICATION_SETTINGS,
         )
     }
 
     fun onNotificationsDisabled() {
         sendMessage(
             message = "Уведомления отключены в настройках",
-            action = EventMessageAction.OPEN_APP_NOTIFICATION_SETTINGS,
+            action = EventsMessageAction.OPEN_APP_NOTIFICATION_SETTINGS,
         )
     }
 
@@ -121,8 +121,8 @@ class EventsViewModel(
 
     private fun sendMessage(
         message: String,
-        action: EventMessageAction? = null,
+        action: EventsMessageAction? = null,
     ) {
-        effectsChannel.trySend(EventUiEffect.ShowMessage(message = message, action = action))
+        effectsChannel.trySend(EventsUiEffect.ShowMessage(message = message, action = action))
     }
 }

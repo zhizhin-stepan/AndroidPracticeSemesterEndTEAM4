@@ -7,6 +7,8 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface NotesDao {
+    @Query("DELETE FROM notes")
+    suspend fun deleteAll()
     @Query("SELECT * FROM notes ORDER BY id DESC")
     fun getAll(): Flow<List<NoteEntity>>
 

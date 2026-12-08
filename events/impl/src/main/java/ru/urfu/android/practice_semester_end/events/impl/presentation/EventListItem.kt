@@ -15,11 +15,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventListItemModel
+import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventItemUiModel
 
 @Composable
 fun EventListItem(
-    item: EventListItemModel,
+    item: EventItemUiModel,
     onReminderClick: () -> Unit = {},
     modifier: Modifier = Modifier,
     onAddNoteClick: () -> Unit = {},

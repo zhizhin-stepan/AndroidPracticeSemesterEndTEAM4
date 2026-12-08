@@ -17,6 +17,8 @@
             <option value="$PROJECT_DIR$/notes" />
             <option value="$PROJECT_DIR$/notes/api" />
             <option value="$PROJECT_DIR$/notes/impl" />
+            <option value="$PROJECT_DIR$/settings" />
+            <option value="$PROJECT_DIR$/settings/impl" />
           </set>
         </option>
       </GradleProjectSettings>

@@ -19,6 +19,9 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("ru.urfu.android.practice_semester_end", appContext.packageName)
+        assertTrue(appContext.packageName in setOf(
+            "ru.urfu.android.practice_semester_end",
+            "ru.urfu.android.practice_semester_end.demo",
+        ))
     }
 }

@@ -41,11 +41,11 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
 import ru.urfu.android.practice_semester_end.events.impl.domain.model.Event
-import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventListItemModel
-import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventMessageAction
-import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventUiEffect
-import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventViewState
-import java.time.LocalTime
+import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventItemUiModel
+import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventsMessageAction
+import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventsUiEffect
+import ru.urfu.android.practice_semester_end.events.impl.presentation.model.EventsViewState
+import java.time.LocalDateTime
 
 @Composable
 fun EventsScreen(
@@ -77,7 +77,7 @@ fun EventsScreen(
     LaunchedEffect(viewModel) {
         viewModel.effects.collect { effect ->
             when (effect) {
-                is EventUiEffect.ShowMessage -> {
+                is EventsUiEffect.ShowMessage -> {
                     snackbarHostState.currentSnackbarData?.dismiss()
                     val result = snackbarHostState.showSnackbar(
                         message = effect.message,
@@ -86,10 +86,10 @@ fun EventsScreen(
                     )
                     if (result == SnackbarResult.ActionPerformed) {
                         when (effect.action) {
-                            EventMessageAction.OPEN_APP_NOTIFICATION_SETTINGS ->
+                            EventsMessageAction.OPEN_APP_NOTIFICATION_SETTINGS ->
                                 openAppNotificationSettings(context)
 
-                            EventMessageAction.OPEN_EXACT_ALARM_SETTINGS ->
+                            EventsMessageAction.OPEN_EXACT_ALARM_SETTINGS ->
                                 openExactAlarmSettings(context)
 
                             null -> Unit
@@ -108,7 +108,7 @@ fun EventsScreen(
                 viewModel.cancelReminder(item.event.id)
             } else {
                 val eventTime = item.event.time
-                if (eventTime == null || !eventTime.isAfter(LocalTime.now())) {
+                if (eventTime == null || !eventTime.isAfter(LocalDateTime.now())) {
                     viewModel.scheduleReminder(item.event)
                 } else {
                     if (!hasNotificationPermission(context)) {
@@ -130,9 +130,9 @@ fun EventsScreen(
 
 @Composable
 fun EventsScreen(
-    state: EventViewState,
+    state: EventsViewState,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
-    onReminderClick: (EventListItemModel) -> Unit,
+    onReminderClick: (EventItemUiModel) -> Unit,
     onCreateNoteClick: () -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
