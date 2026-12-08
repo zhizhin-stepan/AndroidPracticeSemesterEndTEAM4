@@ -1,5 +1,6 @@
 package ru.urfu.android.practice_semester_end.notes.impl.presentation
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,15 +22,20 @@ fun NoteListItem(
     ListItem(
         modifier = modifier,
         headlineContent = { Text(note.text) },
-        supportingContent = note.photoPath?.let { path ->
+        supportingContent = if (note.event != null || note.photoPath != null) {
             {
-                AsyncImage(
-                    model = File(path),
-                    contentDescription = "Фото заметки",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(160.dp),
-                )
+                Column {
+                    note.event?.let { Text("Событие: ${it.title}") }
+                    note.photoPath?.let { path ->
+                        AsyncImage(
+                            model = File(path),
+                            contentDescription = "Фото заметки",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(160.dp),
+                        )
+                    }
+                }
             }
-        },
+        } else null,
     )
 }
