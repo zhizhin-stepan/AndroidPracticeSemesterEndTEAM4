@@ -7,4 +7,5 @@ data class EventDto(
     val id: Long,
     val title: String,
     val details: String,
+    val time: String? = null,
 )
