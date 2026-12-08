@@ -1,4 +1,4 @@
-package ru.urfu.android.practice_semester_end.notes.impl.presentation.navigation
+package ru.urfu.android.practice_semester_end.notes.api.navigation
 
 import ru.urfu.android.practice_semester_end.core.navigation.Route
 

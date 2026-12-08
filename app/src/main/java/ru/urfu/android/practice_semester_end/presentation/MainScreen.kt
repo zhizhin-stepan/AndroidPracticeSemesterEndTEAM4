@@ -24,10 +24,10 @@ import ru.urfu.android.practice_semester_end.core.navigation.Navigator
 import ru.urfu.android.practice_semester_end.core.navigation.Route
 import ru.urfu.android.practice_semester_end.events.impl.presentation.EventsScreen
 import ru.urfu.android.practice_semester_end.events.impl.presentation.navigation.EventsRoute
+import ru.urfu.android.practice_semester_end.notes.api.navigation.AddNoteRoute
+import ru.urfu.android.practice_semester_end.notes.api.navigation.NotesRoute
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.AddNoteDialog
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.NotesScreen
-import ru.urfu.android.practice_semester_end.notes.impl.presentation.navigation.AddNoteRoute
-import ru.urfu.android.practice_semester_end.notes.impl.presentation.navigation.NotesRoute
 
 @Composable
 fun MainScreen(navigator: Navigator = koinInject()) {
