@@ -18,5 +18,5 @@ val repositoryModule = module {
 
     single { NotesDatabase.build(androidContext()) }
     single { get<NotesDatabase>().notesDao() }
-    single<NotesRepository> { NotesRepositoryImpl(get()) }
+    single<NotesRepository> { NotesRepositoryImpl(get(), androidContext()) }
 }

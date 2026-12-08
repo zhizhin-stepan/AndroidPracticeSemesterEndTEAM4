@@ -1,5 +1,9 @@
 package ru.urfu.android.practice_semester_end.notes.impl.presentation
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -19,12 +23,16 @@ fun AddNoteDialog(
     viewModel: AddNoteViewModel = koinViewModel(),
 ) {
     val state by viewModel.viewState.collectAsStateWithLifecycle()
+    val pickPhoto = rememberLauncherForActivityResult(PickVisualMedia()) { uri ->
+        uri?.let { viewModel.onPhotoSelected(it.toString()) }
+    }
 
     AddNoteDialog(
         state = state,
         onTextChange = viewModel::onTextChange,
         onSaveClick = viewModel::onSaveClicked,
         onDismiss = viewModel::onBack,
+        onPickPhoto = { pickPhoto.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) },
     )
 }
 
@@ -34,28 +42,41 @@ fun AddNoteDialog(
     onTextChange: (String) -> Unit = {},
     onSaveClick: () -> Unit = {},
     onDismiss: () -> Unit = {},
+    onPickPhoto: () -> Unit = {},
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Новая заметка") },
         text = {
-            OutlinedTextField(
-                value = state.text,
-                onValueChange = onTextChange,
-                modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Текст заметки") },
-            )
+            Column {
+                OutlinedTextField(
+                    value = state.text,
+                    onValueChange = onTextChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !state.isSaving,
+                    placeholder = { Text("Текст заметки") },
+                )
+                TextButton(onClick = onPickPhoto, enabled = !state.isSaving) {
+                    Text(if (state.photoUri == null) "Добавить фото" else "Заменить фото")
+                }
+                if (state.photoSaveFailed) {
+                    Text(
+                        text = "Не удалось сохранить фото",
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
         },
         confirmButton = {
             TextButton(
                 onClick = onSaveClick,
-                enabled = state.text.isNotBlank(),
+                enabled = state.text.isNotBlank() && !state.isSaving,
             ) {
                 Text("Сохранить")
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss, enabled = !state.isSaving) {
                 Text("Отмена")
             }
         },
