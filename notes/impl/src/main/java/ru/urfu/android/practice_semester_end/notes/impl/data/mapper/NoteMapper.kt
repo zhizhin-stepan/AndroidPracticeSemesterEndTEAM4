@@ -7,4 +7,5 @@ fun NoteEntity.toNote(): Note = Note(
     id = id,
     text = text,
     photoPath = photoPath,
+    event = event,
 )

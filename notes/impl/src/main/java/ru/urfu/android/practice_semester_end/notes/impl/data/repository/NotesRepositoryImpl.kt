@@ -12,6 +12,7 @@ import ru.urfu.android.practice_semester_end.notes.impl.data.local.NoteEntity
 import ru.urfu.android.practice_semester_end.notes.impl.data.local.NotesDao
 import ru.urfu.android.practice_semester_end.notes.impl.data.mapper.toNote
 import ru.urfu.android.practice_semester_end.notes.impl.domain.model.Note
+import ru.urfu.android.practice_semester_end.notes.impl.domain.model.NoteEvent
 import ru.urfu.android.practice_semester_end.notes.impl.domain.repository.NotesRepository
 import java.io.File
 import java.io.IOException
@@ -24,7 +25,7 @@ class NotesRepositoryImpl(
     override fun getNotes(): Flow<List<Note>> =
         dao.getAll().map { notes -> notes.map { it.toNote() } }
 
-    override suspend fun addNote(text: String, photoUri: String?) = withContext(Dispatchers.IO) {
+    override suspend fun addNote(text: String, photoUri: String?, event: NoteEvent?) = withContext(Dispatchers.IO) {
         var photo: File? = null
         var saved = false
         try {
@@ -38,7 +39,7 @@ class NotesRepositoryImpl(
             ensureActive()
             // Сохраняем строку и отмечаем файл сохранённым до обработки отмены.
             withContext(NonCancellable) {
-                dao.insert(NoteEntity(text = text, photoPath = photo?.absolutePath))
+                dao.insert(NoteEntity(text = text, photoPath = photo?.absolutePath, event = event))
                 saved = true
             }
         } finally {
