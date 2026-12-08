@@ -15,6 +15,7 @@ data class EventDto(
     val id: Long,
     val title: String,
     val details: String,
+    val time: String,
 )
 
 @Serializable
@@ -41,7 +42,14 @@ fun main() {
         }
         routing {
             get("/events") {
-                call.respond(events.map { EventDto(it.id, it.title, it.details) })
+                call.respond(events.map { event ->
+                    EventDto(
+                        id = event.id,
+                        title = event.title,
+                        details = event.details,
+                        time = event.time,
+                    )
+                })
             }
         }
     }.start(wait = true)
