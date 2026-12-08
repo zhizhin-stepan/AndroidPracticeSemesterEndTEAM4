@@ -5,5 +5,5 @@ import ru.urfu.android.practice_semester_end.notes.impl.domain.model.Note
 
 interface NotesRepository {
     fun getNotes(): Flow<List<Note>>
-    suspend fun addNote(text: String)
+    suspend fun addNote(text: String, photoUri: String?)
 }
