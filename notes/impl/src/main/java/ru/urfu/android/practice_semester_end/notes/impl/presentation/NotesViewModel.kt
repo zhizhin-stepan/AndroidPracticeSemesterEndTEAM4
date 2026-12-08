@@ -7,9 +7,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import ru.urfu.android.practice_semester_end.core.navigation.Navigator
+import ru.urfu.android.practice_semester_end.notes.api.navigation.AddNoteRoute
 import ru.urfu.android.practice_semester_end.notes.impl.domain.usecase.GetNotesUseCase
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.model.NotesListViewState
-import ru.urfu.android.practice_semester_end.notes.impl.presentation.navigation.AddNoteRoute
 
 class NotesViewModel(
     private val navigator: Navigator,
