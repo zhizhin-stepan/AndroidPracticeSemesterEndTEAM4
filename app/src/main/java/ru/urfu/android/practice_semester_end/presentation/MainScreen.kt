@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Create
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -28,9 +29,17 @@ import ru.urfu.android.practice_semester_end.notes.api.navigation.AddNoteRoute
 import ru.urfu.android.practice_semester_end.notes.api.navigation.NotesRoute
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.AddNoteDialog
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.NotesScreen
+import ru.urfu.android.practice_semester_end.settings.impl.presentation.SettingsRoute
+import ru.urfu.android.practice_semester_end.settings.impl.presentation.SettingsScreen
+import ru.urfu.android.practice_semester_end.settings.impl.presentation.SettingsViewModel
+import ru.urfu.android.practice_semester_end.settings.impl.presentation.SettingsViewState
 
 @Composable
-fun MainScreen(navigator: Navigator = koinInject()) {
+fun MainScreen(
+    settingsState: SettingsViewState,
+    settingsViewModel: SettingsViewModel,
+    navigator: Navigator = koinInject(),
+) {
     val dialogSceneStrategy = remember { DialogSceneStrategy<Route>() }
 
     Scaffold(
@@ -49,6 +58,12 @@ fun MainScreen(navigator: Navigator = koinInject()) {
                     icon = { Icon(Icons.Default.Create, contentDescription = null) },
                     label = { Text("Заметки") },
                 )
+                NavigationBarItem(
+                    selected = current == SettingsRoute,
+                    onClick = { if (current != SettingsRoute) navigator.goTo(SettingsRoute) },
+                    icon = { Icon(Icons.Default.Settings, contentDescription = null) },
+                    label = { Text("Настройки") },
+                )
             }
         },
     ) { innerPadding ->
@@ -66,6 +81,9 @@ fun MainScreen(navigator: Navigator = koinInject()) {
                     rememberViewModelStoreNavEntryDecorator(),
                 ),
                 entryProvider = entryProvider {
+                    entry<SettingsRoute> {
+                        SettingsScreen(settingsState, settingsViewModel)
+                    }
                     entry<EventsRoute> {
                         EventsScreen()
                     }

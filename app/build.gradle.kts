@@ -26,6 +26,18 @@ android {
             }
         }
     }
+    flavorDimensions += "eventsSource"
+    productFlavors {
+        create("live") {
+            dimension = "eventsSource"
+            isDefault = true
+        }
+        create("demo") {
+            dimension = "eventsSource"
+            applicationIdSuffix = ".demo"
+            versionNameSuffix = "-demo"
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -36,6 +48,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":settings:impl"))
     implementation(project(":core"))
     implementation(project(":events:impl"))
     implementation(project(":notes:api"))

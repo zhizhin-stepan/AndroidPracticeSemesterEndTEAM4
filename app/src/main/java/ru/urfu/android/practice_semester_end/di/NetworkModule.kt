@@ -38,5 +38,5 @@ val networkModule = module {
             )
             .build()
     }
-    single<EventsApi> { get<Retrofit>().create(EventsApi::class.java) }
+    single<EventsApi> { createEventsApi(get()) }
 }
